@@ -4,7 +4,10 @@ import { useAuth } from "../../context/AuthContext";
 import {
   getAllPassengerReports,
   deletePassengerReport,
+<<<<<<< HEAD
   updatePassengerReport,
+=======
+>>>>>>> 434461f (Trip Log)
 } from "../../services/adminServices";
 import Sidebar from "../common/Sidebar";
 import Navbar  from "../common/Navbar";
@@ -107,6 +110,7 @@ const ViewModal = ({ report, onClose }) => (
   </div>
 );
 
+<<<<<<< HEAD
 // ── Update Status Modal (Operations Manager only) ─────
 const STATUS_OPTIONS = [
   "SUBMITTED",
@@ -174,6 +178,24 @@ const PassengerReports = () => {
   const [deleting,         setDeleting]         = useState(false);
   const [saving,           setSaving]           = useState(false);
   const [toast,            setToast]            = useState(null);
+=======
+// ── Main Page ─────────────────────────────────────────
+const STATUS_FILTERS = ["ALL", "ACTIVE", "INACTIVE", "SUSPENDED",
+  "PENDING_VERIFICATION", "DELETED", "SUBMITTED", "VERIFIED"];
+
+const PassengerReports = () => {
+  const { user } = useAuth();
+  const [collapsed, setCollapsed] = useState(false);
+  const [reports,   setReports]   = useState([]);
+  const [loading,   setLoading]   = useState(true);
+  const [search,    setSearch]    = useState("");
+  const [filter,    setFilter]    = useState("ALL");
+  const [selected,  setSelected]  = useState(null);
+  const [showView,  setShowView]  = useState(false);
+  const [showDel,   setShowDel]   = useState(false);
+  const [deleting,  setDeleting]  = useState(false);
+  const [toast,     setToast]     = useState(null);
+>>>>>>> 434461f (Trip Log)
 
   const showToast = (msg, type = "success") => {
     setToast({ msg, type });
@@ -183,6 +205,10 @@ const PassengerReports = () => {
   const fetchReports = useCallback(async () => {
     setLoading(true);
     try {
+<<<<<<< HEAD
+=======
+      // ✅ GET /passenger-reports/passengerReport-getAll
+>>>>>>> 434461f (Trip Log)
       const res = await getAllPassengerReports();
       setReports(res.data?.data || res.data || []);
     } catch {
@@ -196,8 +222,13 @@ const PassengerReports = () => {
     const q = search.toLowerCase();
     const matchSearch =
       r.description?.toLowerCase().includes(q) ||
+<<<<<<< HEAD
       r.category?.toLowerCase().includes(q)    ||
       String(r.passengerId)?.includes(search)  ||
+=======
+      r.category?.toLowerCase().includes(q) ||
+      String(r.passengerId)?.includes(search) ||
+>>>>>>> 434461f (Trip Log)
       String(r.reportId)?.includes(search);
     return matchSearch && (filter === "ALL" || r.status === filter);
   });
@@ -205,6 +236,10 @@ const PassengerReports = () => {
   const handleDelete = async () => {
     setDeleting(true);
     try {
+<<<<<<< HEAD
+=======
+      // ✅ DELETE /passenger-reports/report-delete-{reportId}
+>>>>>>> 434461f (Trip Log)
       await deletePassengerReport(selected.reportId);
       showToast("Report deleted successfully");
       setShowDel(false);
@@ -215,6 +250,7 @@ const PassengerReports = () => {
     } finally { setDeleting(false); }
   };
 
+<<<<<<< HEAD
   const handleUpdateStatus = async (formData) => {
     setSaving(true);
     try {
@@ -232,6 +268,11 @@ const PassengerReports = () => {
   return (
     <div className="app-shell">
       <Sidebar role={user?.role} collapsed={collapsed}
+=======
+  return (
+    <div className="app-shell">
+      <Sidebar active="/admin/passenger-reports" collapsed={collapsed}
+>>>>>>> 434461f (Trip Log)
         setCollapsed={setCollapsed} />
 
       <div className="app-main">
@@ -263,7 +304,11 @@ const PassengerReports = () => {
                 <button key={f}
                   className={`filter-pill${filter === f ? " active" : ""}`}
                   onClick={() => setFilter(f)}>
+<<<<<<< HEAD
                   {f.replace(/_/g, " ")}
+=======
+                  {f}
+>>>>>>> 434461f (Trip Log)
                 </button>
               ))}
             </div>
@@ -277,7 +322,13 @@ const PassengerReports = () => {
                 <div className="empty-icon">📋</div>
                 <div className="empty-title">No reports found</div>
                 <div className="empty-sub">
+<<<<<<< HEAD
                   {search ? "Try a different search term" : "No passenger reports submitted yet"}
+=======
+                  {search
+                    ? "Try a different search term"
+                    : "No passenger reports submitted yet"}
+>>>>>>> 434461f (Trip Log)
                 </div>
               </div>
             ) : (
@@ -321,6 +372,7 @@ const PassengerReports = () => {
                         </td>
                         <td>
                           <div className="action-btns">
+<<<<<<< HEAD
                             {isOpsManager ? (
                               <button
                                 className="btn-edit"
@@ -341,6 +393,16 @@ const PassengerReports = () => {
                                 </button>
                               </>
                             )}
+=======
+                            <button className="btn-edit"
+                              onClick={() => { setSelected(r); setShowView(true); }}>
+                              View
+                            </button>
+                            <button className="btn-delete"
+                              onClick={() => { setSelected(r); setShowDel(true); }}>
+                              Delete
+                            </button>
+>>>>>>> 434461f (Trip Log)
                           </div>
                         </td>
                       </tr>
@@ -364,6 +426,7 @@ const PassengerReports = () => {
         <ViewModal report={selected} onClose={() => setShowView(false)} />
       )}
 
+<<<<<<< HEAD
       {showStatusUpdate && selected && (
         <UpdateStatusModal
           report={selected}
@@ -373,6 +436,8 @@ const PassengerReports = () => {
         />
       )}
 
+=======
+>>>>>>> 434461f (Trip Log)
       {showDel && (
         <DeleteModal report={selected}
           onClose={() => setShowDel(false)}

@@ -5,6 +5,10 @@ import {
   updateAssignment, deleteAssignment,
   getAllDrivers, getAllVehicles,
   getAllRoutes, getAllDispatchers,
+<<<<<<< HEAD
+=======
+  getAllRouteSchedules,
+>>>>>>> 434461f (Trip Log)
 } from "../../services/adminServices";
 import {
   getAllDrivers          as getDriverSelf,
@@ -32,10 +36,17 @@ const Badge = ({ status }) => {
   );
 };
 
+<<<<<<< HEAD
 const SelectField = ({ label, name, value, onChange, options, required }) => (
   <div className="form-field">
     <label>{label}{required && <span className="req"> *</span>}</label>
     <select name={name} value={value} onChange={onChange}>
+=======
+const SelectField = ({ label, name, value, onChange, options, required, disabled }) => (
+  <div className="form-field">
+    <label>{label}{required && <span className="req"> *</span>}</label>
+    <select name={name} value={value} onChange={onChange} disabled={disabled}>
+>>>>>>> 434461f (Trip Log)
       <option value="">Select</option>
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -43,7 +54,12 @@ const SelectField = ({ label, name, value, onChange, options, required }) => (
 );
 
 const EMPTY_FORM = {
+<<<<<<< HEAD
   driverId: "", vehicleId: "", routeId: "", dispatcherId: "", status: "",
+=======
+  scheduleId: "", driverId: "", vehicleId: "",
+  routeId: "", dispatcherId: "", status: "",
+>>>>>>> 434461f (Trip Log)
 };
 
 const STATUS_OPTIONS = [
@@ -57,23 +73,81 @@ const STATUS_FILTERS = ["ALL", "ASSIGNED", "ACTIVE", "COMPLETED", "CANCELLED"];
 
 // ── Modal ─────────────────────────────────────────────
 const Modal = ({ mode, assignment, onClose, onSave, saving, error,
+<<<<<<< HEAD
   drivers, vehicles, routes, dispatchers }) => {
   const [form, setForm] = useState(EMPTY_FORM);
 
   useEffect(() => {
     if (mode === "edit" && assignment) {
       setForm({
+=======
+  drivers, vehicles, routes, dispatchers, routeSchedules,
+  isDispatcherRole, myDispatcherId }) => {
+
+  const [form, setForm] = useState(EMPTY_FORM);
+
+  // ── Format schedule label ─────────────────────────
+ const formatScheduleLabel = (s) => {
+  const route = routes.find(r => String(r.routeId) === String(s.routeId));
+  const routeName = route?.routeName || s.routeName || `Route #${s.routeId}`;
+  const date      = s.scheduleDate || "—";
+  const time      = s.startTime && s.endTime
+    ? `${s.startTime} – ${s.endTime}` : "—";
+  const vehicle   = s.vehicleRegNumber || `#${s.vehicleId}`;
+  return `${routeName}  |  ${date}  |  ${time}  |  ${vehicle}`;
+};
+
+  useEffect(() => {
+    if (mode === "edit" && assignment) {
+      setForm({
+        scheduleId:   "",
+>>>>>>> 434461f (Trip Log)
         driverId:     assignment.driverId     || "",
         vehicleId:    assignment.vehicleId    || "",
         routeId:      assignment.routeId      || "",
         dispatcherId: assignment.dispatcherId || "",
         status:       assignment.status       || "",
       });
+<<<<<<< HEAD
     } else { setForm(EMPTY_FORM); }
   }, [mode, assignment]);
 
   const handleChange = e =>
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+=======
+    } else {
+      setForm({
+        ...EMPTY_FORM,
+        dispatcherId: isDispatcherRole && myDispatcherId ? myDispatcherId : "",
+      });
+    }
+  }, [mode, assignment, isDispatcherRole, myDispatcherId]);
+
+  const handleChange = e => {
+    const { name, value } = e.target;
+
+    if (name === "scheduleId") {
+      // Auto-fill route and vehicle from selected schedule
+      const selected = routeSchedules.find(s => String(s.scheduleId) === String(value));
+      setForm(prev => ({
+        ...prev,
+        scheduleId: value,
+        routeId:    selected ? String(selected.routeId)   : "",
+        vehicleId:  selected ? String(selected.vehicleId) : "",
+      }));
+    } else {
+      setForm(prev => ({ ...prev, [name]: value }));
+    }
+  };
+
+  // Show driver dropdown only after schedule is selected
+  const showDriver = !!form.scheduleId || mode === "edit";
+
+  // Find vehicle details for display
+  const selectedVehicle = vehicles.find(
+    v => String(v.vehicleId) === String(form.vehicleId)
+  );
+>>>>>>> 434461f (Trip Log)
 
   const handleSubmit = () => {
     if (mode === "create") {
@@ -81,14 +155,26 @@ const Modal = ({ mode, assignment, onClose, onSave, saving, error,
         driverId:     form.driverId     ? Number(form.driverId)     : null,
         vehicleId:    form.vehicleId    ? Number(form.vehicleId)    : null,
         routeId:      form.routeId      ? Number(form.routeId)      : null,
+<<<<<<< HEAD
         dispatcherId: form.dispatcherId ? Number(form.dispatcherId) : null,
+=======
+        dispatcherId: isDispatcherRole
+          ? (myDispatcherId ? Number(myDispatcherId) : null)
+          : (form.dispatcherId ? Number(form.dispatcherId) : null),
+>>>>>>> 434461f (Trip Log)
       });
     } else {
       onSave({
         driverId:     form.driverId     ? Number(form.driverId)     : null,
         vehicleId:    form.vehicleId    ? Number(form.vehicleId)    : null,
         routeId:      form.routeId      ? Number(form.routeId)      : null,
+<<<<<<< HEAD
         dispatcherId: form.dispatcherId ? Number(form.dispatcherId) : null,
+=======
+        dispatcherId: isDispatcherRole
+          ? (myDispatcherId ? Number(myDispatcherId) : null)
+          : (form.dispatcherId ? Number(form.dispatcherId) : null),
+>>>>>>> 434461f (Trip Log)
         status:       form.status       || null,
       });
     }
@@ -103,12 +189,18 @@ const Modal = ({ mode, assignment, onClose, onSave, saving, error,
               {mode === "create" ? "Add New Assignment" : "Edit Assignment"}
             </div>
             <div className="modal-subtitle">
+<<<<<<< HEAD
               {mode === "create" ? "Assign a driver to a route and vehicle"
+=======
+              {mode === "create"
+                ? "Select a schedule, then assign a driver"
+>>>>>>> 434461f (Trip Log)
                 : "Update assignment information"}
             </div>
           </div>
           <button className="modal-close" onClick={onClose}>×</button>
         </div>
+<<<<<<< HEAD
         <div className="modal-body">
           {error && <div className="modal-error">{error}</div>}
           <div className="form-grid">
@@ -136,6 +228,84 @@ const Modal = ({ mode, assignment, onClose, onSave, saving, error,
             )}
           </div>
         </div>
+=======
+
+        <div className="modal-body">
+          {error && <div className="modal-error">{error}</div>}
+          <div className="form-grid">
+
+            {/* Step 1 — Schedule (create mode) */}
+            {mode === "create" && (
+              <SelectField
+                label="Schedule (Route | Date | Time)"
+                name="scheduleId"
+                value={form.scheduleId}
+                onChange={handleChange}
+                required
+                options={routeSchedules.map(s => ({
+                  value: s.scheduleId,
+                  label: formatScheduleLabel(s),
+                }))}
+              />
+            )}
+
+            {/* Auto-filled vehicle info */}
+            {showDriver && selectedVehicle && mode === "create" && (
+              <div className="form-field">
+                <label>Vehicle (auto-filled from schedule)</label>
+                <input
+                  readOnly
+                  value={`${selectedVehicle.regNumber} — ${selectedVehicle.model}`}
+                  style={{ background: "#f5f5f5", cursor: "not-allowed" }}
+                />
+              </div>
+            )}
+
+            {/* Step 2 — Driver */}
+            {showDriver && (
+              <SelectField
+                label="Driver"
+                name="driverId"
+                value={form.driverId}
+                onChange={handleChange}
+                required
+                options={drivers.map(d => ({
+                  value: d.driverId,
+                  label: `${d.name} — ${d.licence || d.email}`,
+                }))}
+              />
+            )}
+
+            {/* Dispatcher — hidden for dispatcher role */}
+            {!isDispatcherRole && (
+              <SelectField
+                label="Dispatcher"
+                name="dispatcherId"
+                value={form.dispatcherId}
+                onChange={handleChange}
+                required
+                options={dispatchers.map(d => ({
+                  value: d.dispatcherId,
+                  label: d.name,
+                }))}
+              />
+            )}
+
+            {/* Status — edit mode only */}
+            {mode === "edit" && (
+              <SelectField
+                label="Status"
+                name="status"
+                value={form.status}
+                onChange={handleChange}
+                options={STATUS_OPTIONS}
+              />
+            )}
+
+          </div>
+        </div>
+
+>>>>>>> 434461f (Trip Log)
         <div className="modal-footer">
           <button className="btn-cancel" onClick={onClose}>Cancel</button>
           <button className="btn-save" onClick={handleSubmit} disabled={saving}>
@@ -173,6 +343,7 @@ const DeleteModal = ({ assignment, onClose, onConfirm, deleting }) => (
 // ── Main Page ─────────────────────────────────────────
 const DriverAssignments = () => {
   const { user } = useAuth();
+<<<<<<< HEAD
   const isDriver     = user?.role === "DRIVER";
 const isDispatcher = user?.role === "DISPATCHER";
 const activePath   = isDriver     ? "/driver/assignments"     :
@@ -195,6 +366,32 @@ const activePath   = isDriver     ? "/driver/assignments"     :
   const [showDel,     setShowDel]     = useState(false);
   const [modalErr,    setModalErr]    = useState("");
   const [toast,       setToast]       = useState(null);
+=======
+  const isDriver        = user?.role === "DRIVER";
+  const isDispatcher    = user?.role === "DISPATCHER";
+  const activePath      = isDriver     ? "/driver/assignments"     :
+                          isDispatcher ? "/dispatcher/assignments" :
+                                         "/admin/driver-assignments";
+
+  const [collapsed,      setCollapsed]      = useState(false);
+  const [assignments,    setAssignments]    = useState([]);
+  const [drivers,        setDrivers]        = useState([]);
+  const [vehicles,       setVehicles]       = useState([]);
+  const [routes,         setRoutes]         = useState([]);
+  const [dispatchers,    setDispatchers]    = useState([]);
+  const [routeSchedules, setRouteSchedules] = useState([]);
+  const [myDispatcherId, setMyDispatcherId] = useState(null);
+  const [loading,        setLoading]        = useState(true);
+  const [search,         setSearch]         = useState("");
+  const [filter,         setFilter]         = useState("ALL");
+  const [modal,          setModal]          = useState(null);
+  const [selected,       setSelected]       = useState(null);
+  const [saving,         setSaving]         = useState(false);
+  const [deleting,       setDeleting]       = useState(false);
+  const [showDel,        setShowDel]        = useState(false);
+  const [modalErr,       setModalErr]       = useState("");
+  const [toast,          setToast]          = useState(null);
+>>>>>>> 434461f (Trip Log)
 
   const showToast = (msg, type = "success") => {
     setToast({ msg, type });
@@ -205,18 +402,26 @@ const activePath   = isDriver     ? "/driver/assignments"     :
     setLoading(true);
     try {
       if (isDriver) {
+<<<<<<< HEAD
         // ── DRIVER: use driverServices ──
         try {
           // Step 1: find driverId by matching email
+=======
+        try {
+>>>>>>> 434461f (Trip Log)
           const driversRes = await getDriverSelf();
           const allDrivers = driversRes.data?.data || driversRes.data || [];
           const me = allDrivers.find(
             d => d.email?.toLowerCase() === user?.email?.toLowerCase()
           );
           const driverId = me?.driverId;
+<<<<<<< HEAD
 
           if (driverId) {
             // Step 2: fetch assignments for this driver
+=======
+          if (driverId) {
+>>>>>>> 434461f (Trip Log)
             const assignRes = await getAssignmentsByDriverId(driverId);
             setAssignments(assignRes.data?.data || []);
           } else {
@@ -225,27 +430,60 @@ const activePath   = isDriver     ? "/driver/assignments"     :
         } catch {
           setAssignments([]);
         }
+<<<<<<< HEAD
 
       } else {
         // ── Admin/Dispatcher: fetch everything ──
         const [assignRes, driverRes, vehRes, routeRes, dispRes] =
+=======
+      } else {
+        const [assignRes, driverRes, vehRes, routeRes, dispRes, schedRes] =
+>>>>>>> 434461f (Trip Log)
           await Promise.allSettled([
             getAllAssignments(),
             getAllDrivers(),
             getAllVehicles(),
             getAllRoutes(),
             getAllDispatchers(),
+<<<<<<< HEAD
           ]);
         setAssignments( assignRes.status  === "fulfilled" ? assignRes.value.data?.data  || assignRes.value.data  || [] : []);
         setDrivers(     driverRes.status  === "fulfilled" ? driverRes.value.data?.data  || driverRes.value.data  || [] : []);
         setVehicles(    vehRes.status     === "fulfilled" ? vehRes.value.data?.data     || vehRes.value.data     || [] : []);
         setRoutes(      routeRes.status   === "fulfilled" ? routeRes.value.data          || [] : []);
         setDispatchers( dispRes.status    === "fulfilled" ? dispRes.value.data?.data    || dispRes.value.data    || [] : []);
+=======
+            getAllRouteSchedules(),
+          ]);
+
+        setAssignments(   assignRes.status === "fulfilled" ? assignRes.value.data?.data  || assignRes.value.data  || [] : []);
+        setDrivers(       driverRes.status === "fulfilled" ? driverRes.value.data?.data  || driverRes.value.data  || [] : []);
+        setVehicles(      vehRes.status    === "fulfilled" ? vehRes.value.data?.data     || vehRes.value.data     || [] : []);
+        setRoutes(        routeRes.status  === "fulfilled" ? routeRes.value.data          || [] : []);
+        setRouteSchedules(schedRes.status  === "fulfilled" ? schedRes.value.data?.data   || [] : []);
+
+        const allDispatchers = dispRes.status === "fulfilled"
+          ? dispRes.value.data?.data || dispRes.value.data || []
+          : [];
+        setDispatchers(allDispatchers);
+
+        if (isDispatcher) {
+          const me = allDispatchers.find(
+            d => d.email?.toLowerCase() === user?.email?.toLowerCase()
+              || d.name?.toLowerCase()  === user?.name?.toLowerCase()
+          );
+          if (me) setMyDispatcherId(me.dispatcherId);
+        }
+>>>>>>> 434461f (Trip Log)
       }
     } catch {
       showToast("Failed to load assignments", "error");
     } finally { setLoading(false); }
+<<<<<<< HEAD
   }, [isDriver, user?.email]);
+=======
+  }, [isDriver, isDispatcher, user?.email, user?.name]);
+>>>>>>> 434461f (Trip Log)
 
   useEffect(() => { fetchAll(); }, [fetchAll]);
 
@@ -417,7 +655,14 @@ const activePath   = isDriver     ? "/driver/assignments"     :
           onSave={modal === "create" ? handleCreate : handleUpdate}
           saving={saving} error={modalErr}
           drivers={drivers} vehicles={vehicles}
+<<<<<<< HEAD
           routes={routes} dispatchers={dispatchers} />
+=======
+          routes={routes} dispatchers={dispatchers}
+          routeSchedules={routeSchedules}
+          isDispatcherRole={isDispatcher}
+          myDispatcherId={myDispatcherId} />
+>>>>>>> 434461f (Trip Log)
       )}
 
       {!isDriver && showDel && (

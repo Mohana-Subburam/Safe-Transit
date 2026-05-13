@@ -15,8 +15,12 @@ const Badge = ({ status }) => {
   if (!status) return <span className="badge badge-route-inactive">—</span>;
   const classMap = {
     ACTIVE:    "badge badge-route-active",
+<<<<<<< HEAD
     INACTIVE:  "badge badge-route-inactive",
     SUSPENDED: "badge badge-route-suspended",
+=======
+    INACTIVE:  "badge badge-route-inactive"
+>>>>>>> 434461f (Trip Log)
   };
   return <span className={classMap[status] || "badge badge-route-inactive"}>{status}</span>;
 };
@@ -53,10 +57,17 @@ const EMPTY_FORM = {
 const STATUS_OPTIONS = [
   { value: "ACTIVE",    label: "Active" },
   { value: "INACTIVE",  label: "Inactive" },
+<<<<<<< HEAD
   { value: "SUSPENDED", label: "Suspended" },
 ];
 
 const STATUS_FILTERS = ["ALL", "ACTIVE", "INACTIVE", "SUSPENDED"];
+=======
+  
+];
+
+const STATUS_FILTERS = ["ALL", "ACTIVE", "INACTIVE"];
+>>>>>>> 434461f (Trip Log)
 
 // ── Modal ─────────────────────────────────────────────
 const Modal = ({ mode, route, onClose, onSave, saving, error }) => {

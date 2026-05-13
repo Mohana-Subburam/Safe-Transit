@@ -1,0 +1,5 @@
+package com.cts.dto.response;
+
+public class TripLogResponse {
+
+}

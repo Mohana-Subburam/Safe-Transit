@@ -61,7 +61,11 @@ export const getAllPassengerReports       = () =>
 export const createPassengerReport        = (passengerId, data) =>
     axiosInstance.post(`/passenger-reports/report-${passengerId}`, data);
 export const updatePassengerReport        = (passengerId, reportId, data) =>
+<<<<<<< HEAD
     axiosInstance.put(`/passenger-reports/report-${reportId}/status`, data);
+=======
+    axiosInstance.put(`/passenger-reports/passengers/${passengerId}/reports/${reportId}`, data);
+>>>>>>> 434461f (Trip Log)
 export const deletePassengerReport        = (reportId) =>
     axiosInstance.delete(`/passenger-reports/report-delete-${reportId}`);
 export const getPassengerReportById       = (reportId) =>
@@ -124,4 +128,17 @@ export const deleteMaintenanceRecord  = (id) =>
     axiosInstance.delete(`/maintenance-Records/record-delete/${id}`);
 /* ───────── AUDIT LOGS ───────── */
 export const getAuditLogs = (page = 0, size = 50) =>
+<<<<<<< HEAD
     axiosInstance.get(`/audit-logs?page=${page}&size=${size}`);
+=======
+    axiosInstance.get(`/audit-logs?page=${page}&size=${size}`);
+/* ───────── TRIP LOGS ───────── */
+export const getAllTripLogs        = () => axiosInstance.get("/trip-logs/tripLog-getAll");
+export const getTripLogById        = (id) => axiosInstance.get(`/trip-logs/tripLogId-${id}`);
+export const getTripLogsByDriver   = (id) => axiosInstance.get(`/trip-logs/driver-${id}`);
+export const getTripLogsByVehicle  = (id) => axiosInstance.get(`/trip-logs/vehicle-${id}`);
+export const getTripLogsByStatus   = (status) => axiosInstance.get(`/trip-logs/status-${status}`);
+export const createTripLog         = (data) => axiosInstance.post("/trip-logs/tripLog-create", data);
+export const updateTripLog         = (id, data) => axiosInstance.put(`/trip-logs/tripLog-update-${id}`, data);
+export const deleteTripLog         = (id) => axiosInstance.delete(`/trip-logs/tripLog-delete-${id}`);
+>>>>>>> 434461f (Trip Log)

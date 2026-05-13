@@ -29,4 +29,13 @@ export const getAllVehicles       = () => axiosInstance.get("/vehicles/vehicle-g
 export const getVehicleById      = (id) => axiosInstance.get(`/vehicles/vehicle-get-${id}`);
  
 /* ───────── DISPATCHERS (read self for DISPATCHER) ───────── */
+<<<<<<< HEAD
 export const getDispatcherById   = (id) => axiosInstance.get(`/dispatchers/dispatcher/dispatcherId-${id}`);
+=======
+export const getDispatcherById   = (id) => axiosInstance.get(`/dispatchers/dispatcher/dispatcherId-${id}`);
+/* ───────── TRIP LOGS (read-only for DISPATCHER) ───────── */
+export const getAllTripLogs       = () => axiosInstance.get("/trip-logs/tripLog-getAll");
+export const getTripLogById      = (id) => axiosInstance.get(`/trip-logs/tripLogId-${id}`);
+export const getTripLogsByDriver = (id) => axiosInstance.get(`/trip-logs/driver-${id}`);
+export const getTripLogsByStatus = (status) => axiosInstance.get(`/trip-logs/status-${status}`);
+>>>>>>> 434461f (Trip Log)

@@ -1,7 +1,15 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useAuth } from "../../context/AuthContext";
 import axiosInstance from "../../api/axiosConfig"; // still needed for stops timeline
+<<<<<<< HEAD
 import { getAllSchedules } from "../../services/driverServices";
+=======
+import { 
+  getAllSchedules,
+  getAllDrivers,
+  getAssignmentsByDriverId 
+} from "../../services/driverServices";
+>>>>>>> 434461f (Trip Log)
 import Sidebar from "../common/Sidebar";
 import Navbar  from "../common/Navbar";
 import "../../assets/styles/layout.css";
@@ -148,19 +156,61 @@ const DriverSchedule = () => {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
+<<<<<<< HEAD
       // Get all schedules directly — DRIVER has GET access to /route-schedules/**
       // Schedules are assigned by route+vehicle, not directly by driverId,
       // so we show all schedules for the driver to view their upcoming routes
       const schRes = await getAllSchedules();
       const allSchedules = schRes.data?.data || schRes.data || [];
       setSchedules(allSchedules);
+=======
+      // Step 1: Find driver's own driverId by matching email
+      const driversRes = await getAllDrivers();
+      const allDrivers = driversRes.data?.data || driversRes.data || [];
+      const me = allDrivers.find(
+        d => d.email?.toLowerCase() === user?.email?.toLowerCase()
+      );
+      const driverId = me?.driverId;
+
+      // Step 2: Get driver's assignments to find route+vehicle pairs
+      let myAssignments = [];
+      if (driverId) {
+        const assignRes = await getAssignmentsByDriverId(driverId);
+        myAssignments = assignRes.data?.data || [];
+      }
+
+      // Build route+vehicle pairs from assignments
+      const assignmentPairs = myAssignments.map(a => ({
+        routeId:   String(a.routeId),
+        vehicleId: String(a.vehicleId),
+      }));
+
+      // Step 3: Get all schedules and filter by matching BOTH route AND vehicle
+      const schRes = await getAllSchedules();
+      const allSchedules = schRes.data?.data || schRes.data || [];
+
+      const mySchedules = assignmentPairs.length > 0
+        ? allSchedules.filter(s =>
+            assignmentPairs.some(pair =>
+              pair.routeId   === String(s.routeId) &&
+              pair.vehicleId === String(s.vehicleId)
+            )
+          )
+        : [];
+
+      setSchedules(mySchedules);
+>>>>>>> 434461f (Trip Log)
     } catch (err) {
       console.error("DriverSchedule error:", err);
       showToast("Failed to load schedules");
     } finally {
       setLoading(false);
     }
+<<<<<<< HEAD
   }, []);
+=======
+  }, [user?.email]);
+>>>>>>> 434461f (Trip Log)
 
   useEffect(() => { fetchData(); }, [fetchData]);
 

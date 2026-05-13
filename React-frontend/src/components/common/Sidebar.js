@@ -23,6 +23,10 @@ export const ADMIN_NAV = [
   { icon: "🛠️", label: "Maint. Plans",        path: "/admin/maintenance-plans" },
   { icon: "📝", label: "Maint. Records",      path: "/admin/maintenance-records" },
   { icon: "📜", label: "Logs",               path: "/admin/audit-logs" },
+<<<<<<< HEAD
+=======
+  { icon: "🚦", label: "Trip Logs", path: "/admin/trip-logs" },
+>>>>>>> 434461f (Trip Log)
 ];
 
 // ── Fleet Manager NAV ─────────────────────────────────
@@ -38,6 +42,10 @@ export const DRIVER_NAV = [
   { icon: "🏠", label: "Dashboard",       path: "/driver/dashboard"    },
   { icon: "📌", label: "My Assignments",  path: "/driver/assignments"  },
   { icon: "🕐", label: "Route Schedules", path: "/driver/schedules"    },
+<<<<<<< HEAD
+=======
+  { icon: "🚦", label: "Trip Logs", path: "/driver/trip-logs" },
+>>>>>>> 434461f (Trip Log)
 ];
 
 // ── Dispatcher NAV ────────────────────────────────────
@@ -48,6 +56,10 @@ export const DISPATCHER_NAV = [
   { icon: "📌", label: "Assignments",     path: "/dispatcher/assignments"  },
   { icon: "🚌", label: "Drivers",         path: "/dispatcher/drivers"      },
   { icon: "🚗", label: "Vehicles",        path: "/dispatcher/vehicles"     },
+<<<<<<< HEAD
+=======
+  { icon: "🚦", label: "Trip Logs", path: "/dispatcher/trip-logs" },
+>>>>>>> 434461f (Trip Log)
 ];
 
 // ── Operations Manager NAV ────────────────────────────
@@ -61,7 +73,10 @@ export const OPS_NAV = [
   { icon: "🚗", label: "Vehicles",          path: "/ops/vehicles"              },
   { icon: "🕐", label: "Route Schedules",   path: "/ops/route-schedules"       },
   { icon: "🔍", label: "Inspections",       path: "/ops/inspections"           },
+<<<<<<< HEAD
   { icon: "🧾", label: "Passenger Reports", path: "/ops/passenger-reports"     },
+=======
+>>>>>>> 434461f (Trip Log)
 ];
 
 // ── Compliance Officer NAV ────────────────────────────

@@ -29,6 +29,10 @@ const MaintenanceRecords = React.lazy(() => import("../components/common/Mainten
 const PassengerReports   = React.lazy(() => import("../components/common/PassengerReports"));
 const RouteSchedules     = React.lazy(() => import("../components/common/RouteSchedules"));
 const Routeslist         = React.lazy(() => import("../components/common/Routeslist"));
+<<<<<<< HEAD
+=======
+const TripLogs = React.lazy(() => import("../components/common/TripLogs"));
+>>>>>>> 434461f (Trip Log)
 
 /* ── Passenger ── */
 const PassengerRoutes    = React.lazy(() => import("../components/Passenger/PassengerRoutes"));
@@ -100,12 +104,20 @@ const AppRouter = () => (
         <Route path="/admin/maintenance-plans"    element={<ProtectedRoute roles={["ADMINISTRATOR"]}><MaintenancePlans    /></ProtectedRoute>} />
         <Route path="/admin/maintenance-records"  element={<ProtectedRoute roles={["ADMINISTRATOR"]}><MaintenanceRecords  /></ProtectedRoute>} />
         <Route path="/admin/audit-logs"           element={<ProtectedRoute roles={["ADMINISTRATOR"]}><AuditLogs           /></ProtectedRoute>} />
+<<<<<<< HEAD
+=======
+        <Route path="/admin/trip-logs"            element={<ProtectedRoute roles={["ADMINISTRATOR"]}><TripLogs            /></ProtectedRoute>} />
+>>>>>>> 434461f (Trip Log)
 
         {/* ── DRIVER ── */}
         <Route path="/driver/dashboard"    element={<ProtectedRoute roles={["DRIVER"]}><DriverDashboard    /></ProtectedRoute>} />
         <Route path="/driver/routes"       element={<ProtectedRoute roles={["DRIVER"]}><Routeslist         /></ProtectedRoute>} />
         <Route path="/driver/assignments"  element={<ProtectedRoute roles={["DRIVER"]}><DriverAssignments  /></ProtectedRoute>} />
         <Route path="/driver/schedules"    element={<ProtectedRoute roles={["DRIVER"]}><DriverSchedule     /></ProtectedRoute>} />
+<<<<<<< HEAD
+=======
+        <Route path="/driver/trip-logs"    element={<ProtectedRoute roles={["DRIVER"]}><TripLogs           /></ProtectedRoute>} />
+>>>>>>> 434461f (Trip Log)
 
         {/* ── DISPATCHER ── */}
         <Route path="/dispatcher/dashboard"    element={<ProtectedRoute roles={["DISPATCHER"]}><DispatcherDashboard /></ProtectedRoute>} />
@@ -114,6 +126,10 @@ const AppRouter = () => (
         <Route path="/dispatcher/assignments"  element={<ProtectedRoute roles={["DISPATCHER"]}><DriverAssignments   /></ProtectedRoute>} />
         <Route path="/dispatcher/drivers"      element={<ProtectedRoute roles={["DISPATCHER"]}><Drivers             /></ProtectedRoute>} />
         <Route path="/dispatcher/vehicles"     element={<ProtectedRoute roles={["DISPATCHER"]}><Vehicles            /></ProtectedRoute>} />
+<<<<<<< HEAD
+=======
+        <Route path="/dispatcher/trip-logs"    element={<ProtectedRoute roles={["DISPATCHER"]}><TripLogs            /></ProtectedRoute>} />
+>>>>>>> 434461f (Trip Log)
 
         {/* ── FLEET_MANAGER ── */}
         <Route path="/fleet/dashboard"             element={<ProtectedRoute roles={["FLEET_MANAGER"]}><FleetDashboard    /></ProtectedRoute>} />
@@ -131,7 +147,10 @@ const AppRouter = () => (
         <Route path="/ops/vehicles"            element={<ProtectedRoute roles={["OPERATIONS_MANAGER"]}><Vehicles           /></ProtectedRoute>} />
         <Route path="/ops/route-schedules"     element={<ProtectedRoute roles={["OPERATIONS_MANAGER"]}><RouteSchedules     /></ProtectedRoute>} />
         <Route path="/ops/inspections"         element={<ProtectedRoute roles={["OPERATIONS_MANAGER"]}><InspectionRecords  /></ProtectedRoute>} />
+<<<<<<< HEAD
         <Route path="/ops/passenger-reports"   element={<ProtectedRoute roles={["OPERATIONS_MANAGER"]}><PassengerReports   /></ProtectedRoute>} />
+=======
+>>>>>>> 434461f (Trip Log)
 
         {/* ── COMPLIANCE_OFFICER ── */}
         <Route path="/compliance/dashboard"            element={<ProtectedRoute roles={["COMPLIANCE_OFFICER"]}><ComplianceDashboard  /></ProtectedRoute>} />
