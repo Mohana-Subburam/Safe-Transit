@@ -1,0 +1,160 @@
+/* ─────────────────────────────────────────────
+   src/styles/driverSchedule.css
+   Driver Schedule page specific styles
+───────────────────────────────────────────── */
+
+.schedule-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.schedule-detail-card {
+  background: #fff;
+  border: 0.5px solid #e0e8e8;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+
+.schedule-detail-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.schedule-card-header {
+  padding: 14px 16px;
+  background: #f8fafa;
+  border-bottom: 0.5px solid #e0e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.schedule-card-route {
+  font-size: 14px;
+  font-weight: 700;
+  color: #134e4a;
+}
+
+.schedule-card-id {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.schedule-card-body {
+  padding: 14px 16px;
+}
+
+.schedule-info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.schedule-info-icon {
+  font-size: 14px;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.schedule-info-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 70px;
+  flex-shrink: 0;
+}
+
+.schedule-info-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+/* ── Stops section ── */
+.stops-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid #e0e8e8;
+}
+
+.stops-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.stops-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.stop-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  position: relative;
+}
+
+.stop-dot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.stop-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #134e4a;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #134e4a;
+  margin-top: 3px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.stop-dot.first { background: #2dd4bf; box-shadow: 0 0 0 2px #2dd4bf; }
+.stop-dot.last  { background: #dc2626; box-shadow: 0 0 0 2px #dc2626; }
+
+.stop-line {
+  width: 2px;
+  flex: 1;
+  background: #e0e8e8;
+  min-height: 16px;
+}
+
+.stop-name {
+  font-size: 12px;
+  color: #374151;
+  padding-bottom: 14px;
+  font-weight: 500;
+}
+
+.stop-name.first { color: #0f766e; font-weight: 700; }
+.stop-name.last  { color: #dc2626; font-weight: 700; }
+
+.stops-loading {
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* ── Status badges ── */
+.badge-sched-planned   { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-sched-active    { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+.badge-sched-completed { background: #f9fafb; color: #6b7280; border: 1px solid #e5e7eb; }
+.badge-sched-cancelled { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }

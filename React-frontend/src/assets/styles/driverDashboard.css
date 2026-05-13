@@ -1,0 +1,260 @@
+/* src/styles/driverDashboard.css */
+ 
+/* ── Profile card ─────────────────────────────────── */
+.driver-profile-card {
+  background: #fff;
+  border: 0.5px solid #e0e8e8;
+  border-left: 4px solid #134e4a;
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+ 
+.driver-profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e6f7f5;
+  color: #134e4a;
+  font-size: 22px;
+  font-weight: 800;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #2dd4bf;
+}
+ 
+.driver-profile-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+ 
+.driver-profile-status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+ 
+.driver-profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+}
+ 
+.driver-profile-meta-item {
+  font-size: 12px;
+  color: #6b7280;
+}
+ 
+/* ── Section header ───────────────────────────────── */
+.driver-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+ 
+.driver-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+ 
+/* ── Status filter buttons ────────────────────────── */
+.driver-filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+ 
+.driver-filter-btn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #fff;
+  color: #6b7280;
+  border: 1px solid #e0e8e8;
+  transition: all 0.15s;
+  outline: none;
+}
+ 
+.driver-filter-btn:hover {
+  background: #f0fdf4;
+  color: #134e4a;
+  border-color: #2dd4bf;
+}
+ 
+.driver-filter-btn.active {
+  background: #134e4a;
+  color: #fff;
+  border-color: #134e4a;
+}
+ 
+/* ── Assignment table card ────────────────────────── */
+.driver-table-card {
+  background: #fff;
+  border: 0.5px solid #e0e8e8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+ 
+.driver-table-wrap {
+  overflow-x: auto;
+}
+ 
+.driver-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+ 
+.driver-table thead th {
+  background: #f8fafa;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid #e0e8e8;
+}
+ 
+.driver-table tbody tr {
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.12s;
+}
+ 
+.driver-table tbody tr:last-child {
+  border-bottom: none;
+}
+ 
+.driver-table tbody tr:hover {
+  background: #f8fdfb;
+}
+ 
+.driver-table tbody td {
+  padding: 11px 14px;
+  color: #1a1a1a;
+  vertical-align: middle;
+}
+ 
+.driver-table .cell-num      { color: #9ca3af; font-size: 12px; }
+.driver-table .cell-primary  { font-weight: 600; }
+.driver-table .cell-secondary{ font-size: 11px; color: #9ca3af; }
+.driver-table .cell-muted    { font-size: 12px; color: #6b7280; }
+ 
+/* ── Status badges ────────────────────────────────── */
+.driver-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+ 
+.driver-badge-assigned   { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+.driver-badge-inprogress { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+.driver-badge-completed  { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+.driver-badge-cancelled  { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+ 
+/* ── Empty state ──────────────────────────────────── */
+.driver-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #9ca3af;
+}
+ 
+.driver-empty-icon  { font-size: 40px; margin-bottom: 10px; }
+.driver-empty-title { font-size: 15px; font-weight: 600; color: #374151; margin-bottom: 4px; }
+.driver-empty-sub   { font-size: 13px; }
+ 
+/* ── Loading ──────────────────────────────────────── */
+.driver-loading {
+  text-align: center;
+  padding: 3rem;
+  color: #9ca3af;
+  font-size: 14px;
+}
+ 
+/* ── Route schedule cards ─────────────────────────── */
+.driver-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+ 
+.driver-schedule-card {
+  background: #fff;
+  border: 0.5px solid #e0e8e8;
+  border-left: 3px solid #2dd4bf;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+ 
+.driver-schedule-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 6px;
+}
+ 
+.driver-schedule-card-meta {
+  font-size: 12px;
+  color: #6b7280;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+ 
+/* ── Skeleton loaders ─────────────────────────────── */
+.driver-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+ 
+.driver-skeleton-card {
+  background: #fff;
+  border: 0.5px solid #e0e8e8;
+  border-radius: 12px;
+  height: 100px;
+  opacity: 0.5;
+  animation: driverPulse 1.5s ease-in-out infinite;
+}
+ 
+@keyframes driverPulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.85; }
+}
+ 
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .driver-profile-card   { flex-direction: column; text-align: center; }
+  .driver-profile-meta   { justify-content: center; }
+  .driver-section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

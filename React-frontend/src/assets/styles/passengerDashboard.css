@@ -1,0 +1,250 @@
+/* src/styles/passengerDashboard.css
+   Extra styles for PassengerDashboard, PassengerRoutes, PassengerMyReports
+   All shared chrome (modal, table, badge, toast, etc.) is already in layout.css  */
+
+/* ── Welcome banner ─────────────────────────────── */
+.passenger-welcome-banner {
+  background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%);
+  border-radius: 14px;
+  padding: 1.4rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 20px;
+}
+
+.passenger-welcome-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.passenger-welcome-sub {
+  font-size: 13px;
+  color: #99f6e4;
+}
+
+/* ── Quick-action cards (dashboard) ─────────────── */
+.passenger-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.passenger-action-card {
+  background: #fff;
+  border: 0.5px solid #e0e8e8;
+  border-radius: 12px;
+  padding: 1.4rem;
+  cursor: pointer;
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+
+.passenger-action-card:hover {
+  box-shadow: 0 4px 16px rgba(19, 78, 74, 0.12);
+  transform: translateY(-2px);
+}
+
+.passenger-action-icon  { font-size: 30px; margin-bottom: 10px; }
+.passenger-action-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+.passenger-action-desc  { font-size: 13px; color: #6b7280; line-height: 1.5; }
+
+/* ── "File a Report" button inside welcome banner ── */
+.passenger-file-report-btn {
+  background: #fff;
+  color: #134e4a;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.15s;
+  flex-shrink: 0;
+}
+.passenger-file-report-btn:hover {
+  background: #f0fdfb;
+  transform: translateY(-1px);
+}
+
+/* ── Routes page ─────────────────────────────────── */
+.route-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #065f46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Highlight the clicked row */
+tr.row-selected td { background: #f0fdfb; }
+
+/* Schedules panel that appears below the routes table */
+.schedules-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+/* ── "Add / primary" button — used in page-header ── */
+.btn-primary {
+  background: #134e4a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-primary:hover    { background: #0f3d3a; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ── Field validation error ─────────────────────── */
+.field-error {
+  font-size: 11px;
+  color: #dc2626;
+  margin-top: 3px;
+}
+
+.form-field input.has-error,
+.form-field select.has-error,
+.form-field textarea.has-error {
+  border-color: #dc2626;
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 700px) {
+  .passenger-welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .passenger-quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Photo upload trigger (attractive input) ─────── */
+.photo-upload-trigger {
+  display: block;
+  cursor: pointer;
+  border: 1.5px solid var(--color-border-secondary);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.photo-upload-trigger:hover {
+  border-color: #134e4a;
+  box-shadow: 0 0 0 3px rgba(19,78,74,0.08);
+}
+.photo-upload-trigger-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--color-background-secondary);
+}
+.photo-upload-trigger-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.photo-upload-trigger-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.photo-upload-trigger-main {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.photo-upload-trigger-sub {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.photo-upload-trigger-btn {
+  background: #134e4a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.photo-upload-trigger:hover .photo-upload-trigger-btn {
+  background: #0f3d3a;
+}
+
+/* ── Photo preview card ──────────────────────────── */
+.photo-preview-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 10px;
+  background: var(--color-background-secondary);
+}
+.photo-preview-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 0.5px solid var(--color-border-tertiary);
+}
+.photo-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+.photo-preview-name {
+  font-size: 12px;
+  color: var(--color-text-primary);
+  word-break: break-all;
+}
+.photo-remove-btn {
+  background: none; border: none;
+  font-size: 12px; color: #dc2626;
+  cursor: pointer; padding: 0; text-align: left;
+}
+.photo-remove-btn:hover { text-decoration: underline; }
+
+/* ── View modal photo ────────────────────────────── */
+.photo-view-wrap {
+  margin-top: 6px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 0.5px solid var(--color-border-secondary);
+}
+.photo-view-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  display: block;
+  background: var(--color-background-secondary);
+}
+.photo-path-display {
+  font-size: 12px; color: var(--color-text-secondary);
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 6px; padding: 8px 12px;
+  word-break: break-all; margin-top: 4px;
+}
+.photo-empty { font-size: 13px; color: var(--color-text-secondary); padding: 6px 0; }
+.optional { font-size: 11px; font-weight: 400; color: var(--color-text-secondary); margin-left: 4px; }

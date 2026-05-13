@@ -1,0 +1,70 @@
+/* ─────────────────────────────────────────────
+   src/styles/kpis.css
+   KPIs page specific styles
+───────────────────────────────────────────── */
+
+.kpi-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #fef9c3;
+  color: #854d0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.kpi-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.kpi-definition {
+  font-size: 11px;
+  color: #6b7280;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.kpi-progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: #e0e8e8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.kpi-progress-bar-fill {
+  height: 6px;
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+.kpi-progress-bar-fill.high   { background: #16a34a; }
+.kpi-progress-bar-fill.mid    { background: #f0a500; }
+.kpi-progress-bar-fill.low    { background: #dc2626; }
+
+.kpi-progress-label {
+  font-size: 11px;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+
+.badge-period-daily    { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-period-weekly   { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+.badge-period-monthly  { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+.badge-period-yearly   { background: #faf5ff; color: #7c3aed; border: 1px solid #ddd6fe; }
+.badge-period-quarterly{ background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }

@@ -1,0 +1,54 @@
+/* ─────────────────────────────────────────────
+   src/styles/routeSchedules.css
+   Route Schedules — matches RouteScheduleStatus enum:
+   PLANNED, ACTIVE, COMPLETED, CANCELLED
+───────────────────────────────────────────── */
+
+.schedule-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #ede9fe;
+  color: #6d28d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.schedule-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.schedule-time {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* ── Status badges matching RouteScheduleStatus enum ── */
+.badge-schedule-planned {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.badge-schedule-active {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+.badge-schedule-completed {
+  background: #f9fafb;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+}
+
+.badge-schedule-cancelled {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}

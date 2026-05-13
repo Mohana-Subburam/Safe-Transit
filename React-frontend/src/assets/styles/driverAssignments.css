@@ -1,0 +1,41 @@
+/* ─────────────────────────────────────────────
+   src/styles/driverAssignments.css
+   Driver Assignments — DriverAssignmentStatus: ASSIGNED, ACTIVE, COMPLETED, CANCELLED
+───────────────────────────────────────────── */
+
+.assignment-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #fce7f3;
+  color: #be185d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.badge-assign-assigned {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.badge-assign-active {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+.badge-assign-completed {
+  background: #f9fafb;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+}
+
+.badge-assign-cancelled {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}

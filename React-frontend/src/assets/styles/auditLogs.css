@@ -1,0 +1,47 @@
+/* src/assets/styles/auditLogs.css */
+
+/* ── Pagination ────────────────────────────────────── */
+.audit-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 12px 0;
+}
+
+.audit-page-numbers {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.audit-page-btn {
+  min-width: 34px;
+  height: 34px;
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 6px;
+  background: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.audit-page-btn:hover {
+  border-color: #134e4a;
+  color: #134e4a;
+}
+
+.audit-page-btn.active {
+  background: #134e4a;
+  color: #fff;
+  border-color: #134e4a;
+  font-weight: 600;
+}
+
+.audit-page-info {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-left: 8px;
+}
